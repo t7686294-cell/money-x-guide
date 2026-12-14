@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Money X: как читать вейджер ×30 и статусы выплат | разбор</title>
+<meta name="description" content="Пошагово: база расчёта бонуса, зачёт ставок по играм, доступная сумма и статусы заявок на вывод. Интерактивный калькулятор оборота.">
+<link rel="canonical" href="https://money-x-guide.t7686294-cell.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Money X — вейджер, зачёт ставок, статусы выплат">
+<meta property="og:description" content="Разбор условий бонусов и выплат Money X с живым калькулятором оборота.">
+<meta property="og:url" content="https://money-x-guide.t7686294-cell.github.io/">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#3a1f2b">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Почему один и тот же множитель даёт разный оборот?","acceptedAnswer":{"@type":"Answer","text":"Потому что множитель применяется к разной базе. Если ×30 считается только от бонуса 300 рублей, оборот — 9 000. Если в базу входит ещё депозит 1 000 рублей, получится 39 000. Разница в одной строке правил."}},{"@type":"Question","name":"Что значит зачёт ставки 10%?","acceptedAnswer":{"@type":"Answer","text":"Из каждых 100 рублей ставки в расчёт попадёт 10. При нулевом зачёте счётчик не двигается. Список исключений ищите в разделе бонусов."}},{"@type":"Question","name":"Почему баланс больше суммы, доступной к выводу?","acceptedAnswer":{"@type":"Answer","text":"Остаток может держать незакрытый бонус, незавершённые раунды или заявки в обработке. Перед отменой бонуса уточните, что спишется."}},{"@type":"Question","name":"Что делать, если выплата зависла?","acceptedAnswer":{"@type":"Answer","text":"Если заявка на рассмотрении — спросите срок у поддержки. Если исполнена — запросите идентификатор перевода. Для обращения хватит номера заявки, даты и суммы. Пароли и коды не отправляйте."}}]}</script>
+<style>
+:root{--paper:#f7f0e8;--ink:#3a1f2b;--muted:#7a5a66;--line:#d9c9c0;--spot:#c45c4a;--spot-soft:#f3d9d4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 7vw;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand b{color:var(--spot)}
+.tag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.go{background:var(--spot);color:#fff;border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none;font-size:15px}
+.wrap{width:min(1080px,90%);margin:auto}
+.intro{padding:56px 0 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:8%;align-items:end}
+.intro h1{font-size:clamp(32px,5vw,58px);line-height:1.08;margin:12px 0 18px;letter-spacing:-.03em}
+.intro h1 i{color:var(--spot);font-style:normal}
+.intro p{margin:0;color:var(--muted);font-size:18px}
+.calc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(58,31,43,.06)}
+.calc h2{margin:0 0 18px;font-size:20px}
+.calc label{display:block;margin:14px 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+.calc input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:18px;font-weight:700;background:#fdfaf7}
+.calc output{display:block;margin-top:22px;padding-top:18px;border-top:2px dashed var(--spot);font-size:34px;font-weight:800;overflow-wrap:anywhere}
+.calc small{color:var(--muted);font-size:12px}
+.steps{padding:20px 0 70px}
+.steps h2{font-size:26px;margin-bottom:8px}
+.step{display:grid;grid-template-columns:72px 1fr;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
+.step .n{font-weight:800;color:var(--spot);font-size:15px;padding-top:4px}
+.step h3{margin:0 0 8px;font-size:20px}
+.step p{margin:0;color:#5a3d48}
+.note{background:var(--spot-soft);border-radius:16px;padding:24px;margin-bottom:40px}
+.note p{margin:0;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--spot);font-weight:700;text-decoration:none}
+@media(max-width:800px){.intro{display:block}.step{grid-template-columns:1fr}.intro h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+<div><span class="brand">Money X <b>· разбор</b></span> <span class="tag">Независимый материал · 18+</span></div>
+<a class="go" href="https://bntygo.com/" rel="sponsored nofollow noreferrer">К Bounty ↗</a>
+</header>
+<div class="wrap">
+<div class="intro">
+<div>
+<small style="color:var(--spot);font-weight:700;letter-spacing:.08em">БОНУСЫ И ВЫПЛАТЫ</small>
+<h1>Вейджер <i>×30</i> — что это на практике</h1>
+<p>Один множитель, разные цифры. Всё решает база расчёта, зачёт ставок и пара строк в правилах акции.</p>
+</div>
+<div class="calc">
+<h2>Калькулятор оборота</h2>
+<label>Бонус, ₽<input id="bonus" type="number" min="0" max="10000000" value="300" step="any"></label>
+<label>Депозит, ₽ <span style="font-weight:400">(0 — если не входит)</span><input id="dep" type="number" min="0" max="10000000" value="0" step="any"></label>
+<label>Множитель<input id="factor" type="number" min="1" max="1000" value="30" step="any"></label>
+<output aria-live="polite">9 000 ₽</output>
+<small>Полный зачёт ставок, условные данные.</small>
+</div>
+</div>
+<div class="steps">
+<h2>Четыре вещи, которые проверяют перед стартом</h2>
+<div class="step"><div class="n">01</div><div><h3>База расчёта</h3><p>Только бонус 300 ₽ при ×30 — это 9 000 ₽ оборота. Бонус плюс депозит 1 000 ₽ — уже 39 000 ₽. Разница в тридцать тысяч объясняется одной строчкой условий.</p></div></div>
+<div class="step"><div class="n">02</div><div><h3>Зачёт ставок</h3><p>Ищите список исключений в разделе бонусов. Зачёт 10% значит: из сотни рублей в расчёт идёт десять. Нулевой зачёт — счётчик стоит. Плюс срок акции и часовой пояс.</p></div></div>
+<div class="step"><div class="n">03</div><div><h3>Доступная сумма</h3><p>Сверьте общий баланс с тем, что касса пускает на вывод. Расхождение обычно сидит в остатке бонуса, открытых раундах или заявках в работе. Отмену бонуса делайте, зная, что спишется.</p></div></div>
+<div class="step"><div class="n">04</div><div><h3>Статус выплаты</h3><p>На рассмотрении — уточните срок. Исполнена — попросите идентификатор перевода. Для обращения хватит номера заявки, даты и суммы. Пароли и коды входа никому не присылайте.</p></div></div>
+</div>
+<div class="note"><p>Оборот — не обещание вернуть деньги. Это порог, который нужно пройти, чтобы бонус стал доступен к выводу наравне с депозитом.</p></div>
+</div>
+<footer>
+<p>18+ · Независимый разбор Money X. Условия акций меняются. Риск потери средств. Bounty — отдельный оператор.</p>
+<a href="https://bntygo.com/" rel="sponsored nofollow noreferrer">bntygo.com ↗</a>
+</footer>
+<script>const f=[...document.querySelectorAll("input")];const go=()=>{const [a,b,c]=f.map(e=>e.valueAsNumber);document.querySelector("output").textContent=f.every(e=>e.value!==""&&e.validity valid)?((a+b)*c).toLocaleString("ru-RU",{maximumFractionDigits:2})+" ₽":"Проверьте значения"};document.addEventListener("input",go);go()</script>
+</body>
+</html>
